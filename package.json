@@ -1,0 +1,12 @@
+{
+  "name": "firstpatch",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "build": "pnpm --filter frontend build && docker compose build api worker",
+    "test": "pnpm --filter frontend test && uv run --directory backend --locked python -m pytest -q",
+    "dev": "docker compose up -d --build && pnpm --filter frontend dev",
+    "worker": "docker compose up worker",
+    "load": "uv run --directory backend --locked python load.py"
+  }
+}

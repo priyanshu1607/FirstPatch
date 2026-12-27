@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+.git
+**/.env*
+frontend/.output
+frontend/.wxt
+
+**/.venv
+**/__pycache__
+**/.pytest_cache
