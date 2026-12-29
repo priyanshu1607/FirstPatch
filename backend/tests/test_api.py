@@ -105,7 +105,7 @@ async def test_profile(api):
                     dict(encoding="base64", size=30, content=base64.b64encode(b'{"dependencies":{"react":"19"}}').decode())])
     r = await client.post("/profile",json={"username":" dev "})
     assert r.headers["cache-control"] == "no-store"
-    assert r.json() == {"login":"dev","count":1,"partial":False,
+    assert r.json() == {"sampledRepos":["project"],"login":"dev","count":1,"partial":False,
         "languages":[{"name":n,"repos":["project"]} for n in ("TypeScript","CSS")],
         "frameworks":[{"name":"React","repos":["project"]}]}
     assert all("authorization" not in req.headers for req in calls)
@@ -124,4 +124,3 @@ async def test_errors(api,payload,status):
 def test_frameworks():
     assert detect("requirements.txt","django>=4\n# flask")==["Django"]
     assert detect("go.mod","require github.com/gin-gonic/gin v1")==["Gin"]
-

@@ -1,6 +1,6 @@
 [project]
 name = "firstpatch-api"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.13,<3.15"
 dependencies = [
   "fastapi>=0.120,<1", "uvicorn>=0.37,<1", "httpx>=0.28,<1",

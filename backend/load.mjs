@@ -10,11 +10,11 @@ async function measure(origin, concurrency, requests) {
     while (next < requests) {
       deadline.throwIfAborted()
       const language = languages[next++ % languages.length]
-      const target = origin + '/issues?' + new URLSearchParams({ language })
+      const target = origin + '/candidates?' + new URLSearchParams({ language })
       const sent = performance.now()
       try {
         const response = await fetch(target, { signal: deadline, redirect: 'error' })
-        const data = await response.json()
+        const data = (await response.json()).items
         if (response.status !== 200 || data.length !== 10 ||
             data[0].title !== language + ' task 0') {
           failures++

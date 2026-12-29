@@ -5,7 +5,10 @@
   "scripts": {
     "build": "wxt prepare && tsc --noEmit && wxt build",
     "dev": "wxt",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:live": "node smoke/live.mjs",
+    "smoke": "node smoke/extension.mjs",
+    "package": "wxt zip"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -17,10 +20,11 @@
     "@types/react-dom": "19.3.0",
     "@wxt-dev/module-react": "1.2.2",
     "jsdom": "31.3.0",
+    "playwright": "1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vitest": "5.1.2",
     "wxt": "0.21.5"
   },
-  "version": "0.1.0"
+  "version": "0.3.0"
 }
